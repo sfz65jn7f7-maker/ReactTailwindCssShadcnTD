@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# ui-shadcn : exercice d'entraînement React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Exercice en React + TypeScript, créé avec Vite et stylé avec Tailwind CSS.
 
-Currently, two official plugins are available:
+## Lancer l'exercice
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Puis ouvrir http://localhost:5173
+
+## Partie 1 : affichage en direct avec `useState`
+
+Un champ texte dont le contenu s'affiche en direct à sa droite.
+
+- `useState` garde la valeur saisie.
+- `onChange` met à jour cette valeur à chaque frappe.
+- Le composant se réaffiche et montre le nouveau texte.
+
+Le code de cette partie est conservé en commentaire dans `src/App.tsx`.
+
+## Partie 2 : lecture du champ avec `useRef`
+
+Un champ texte et un bouton **Click**. Au clic, le texte saisi s'affiche dans la console du navigateur (`F12`).
+
+- `useRef` donne un accès direct à l'élément `input`.
+- `inputRef.current?.value` lit la valeur au moment du clic.
+- La saisie ne provoque pas de réaffichage du composant.
+
+C'est la partie actuellement active dans `src/App.tsx`.
+
+## Ce que j'ai retenu
+
+`useState` sert quand la valeur doit être affichée et mise à jour à l'écran. `useRef` suffit quand on veut seulement lire la valeur à un moment précis.
